@@ -1,6 +1,15 @@
 import React, { useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import contactBg from "../assets/new.jpg";
+import {
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaGithub,
+  FaLinkedin,
+  FaTwitter,
+  FaPaperPlane,
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaClock,
+} from "react-icons/fa";
 import { sendContactMessage } from "../api/api";
 
 export default function Contact() {
@@ -15,22 +24,25 @@ export default function Contact() {
 
     try {
       const res = await sendContactMessage(form);
-      if (res.data.status === "success") {
+      if (res?.data?.status === "success" || res?.status === 200 || res?.status === 201) {
         setStatus({
           type: "success",
-          message: "Message sent successfully! I'll get back to you soon.",
+          message: "Message sent successfully! I will get back to you as soon as possible.",
         });
         setForm({ name: "", email: "", message: "" });
       } else {
         setStatus({
           type: "error",
-          message: res.data.message || "Something went wrong.",
+          message: res?.data?.message || "Something went wrong. Please reach out via email.",
         });
       }
     } catch (err) {
+      console.error("Contact API error:", err);
+      // Friendly message with direct email backup
       setStatus({
         type: "error",
-        message: "Error sending message. Please try again.",
+        message:
+          "Unable to send message via API. Please feel free to email me directly at mohitkumravat22@gmail.com!",
       });
     } finally {
       setLoading(false);
@@ -40,131 +52,319 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 text-white position-relative"
+      className="py-20 position-relative"
       style={{
-        backgroundImage: `url(${contactBg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
+        background: "var(--bg-surface)",
+        paddingTop: "90px",
+        paddingBottom: "90px",
       }}
     >
-      <style>{`
-        .contact-overlay { position:absolute; inset:0; background: rgba(20,22,40,0.78); z-index:0; }
-        .contact-container { position:relative; z-index:1; }
-        .contact-card {
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.04);
-          padding: 28px;
-          border-radius: 12px;
-          box-shadow: 0 12px 30px rgba(2,6,23,0.5);
-        }
-        .contact-label { color: #cfe9ff; font-weight:600; }
-        .custom-input {
-          background: rgba(10,12,20,0.6) !important;
-          color: #fff !important;
-          border: 1px solid rgba(255,255,255,0.06) !important;
-          box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
-          transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
-        }
-        .custom-input:focus {
-          border-color: rgba(99,102,241,0.9) !important;
-          box-shadow: 0 6px 18px rgba(99,102,241,0.12);
-          transform: translateY(-1px);
-        }
-        .btn-primary-custom {
-          background: linear-gradient(90deg,#06b6d4,#7c3aed);
-          border: none;
-          box-shadow: 0 10px 24px rgba(99,102,241,0.14);
-        }
-        .status-success {
-          background: rgba(16,185,129,0.12);
-          border-left: 4px solid rgba(16,185,129,0.95);
-          padding: 12px;
-          color: #e6fff6;
-          border-radius:6px;
-        }
-        .status-error {
-          background: rgba(239,68,68,0.12);
-          border-left: 4px solid rgba(239,68,68,0.95);
-          padding: 12px;
-          color: #fff1f1;
-          border-radius:6px;
-        }
-      `}</style>
+      <div className="container position-relative" style={{ zIndex: 1 }}>
+        {/* Section Header */}
+        <div className="text-center">
+          <span className="section-tag">Get in Touch</span>
+          <h2 className="section-title">
+            Let's <span className="text-gradient">Connect & Build</span>
+          </h2>
+          <p className="section-subtitle">
+            Have a project in mind, an engineering opportunity, or just want to discuss Ruby on Rails & React architecture? My inbox is always open.
+          </p>
+        </div>
 
-      <div className="contact-overlay" />
-      <div className="container contact-container">
-        <h2 className="text-center display-4 fw-bold mb-3">Get in Touch</h2>
-        <p className="text-center mb-4" style={{ color: "rgba(255,255,255,0.85)" }}>
-          Feel free to drop me a message. I would love to hear from you!
-        </p>
+        <div className="row g-4 align-items-stretch">
+          {/* Left Column: Direct Contact & Social Cards */}
+          <div className="col-lg-5">
+            <div className="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 className="fw-bold mb-3" style={{ color: "var(--text-primary)", fontSize: "1.4rem" }}>
+                  Contact Information
+                </h3>
+                <p className="mb-4" style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>
+                  I’m actively looking for full-stack developer roles and contract projects. Feel free to reach out via the form or through any of the channels below.
+                </p>
 
-        <div className="row justify-content-center">
-          <div className="col-lg-8">
-            <div className="contact-card">
-              <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                  <label htmlFor="name" className="form-label contact-label">
-                    Name
+                <div className="d-flex flex-column gap-3 mb-4">
+                  {/* Email */}
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                      style={{
+                        width: "44px",
+                        height: "44px",
+                        background: "var(--badge-bg)",
+                        border: "1px solid var(--border-subtle)",
+                        color: "var(--accent-cyan)",
+                      }}
+                    >
+                      <FaEnvelope size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Email
+                      </div>
+                      <a
+                        href="mailto:mohitkumravat22@gmail.com"
+                        className="text-decoration-none fw-semibold"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        mohitkumravat22@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Location */}
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                      style={{
+                        width: "44px",
+                        height: "44px",
+                        background: "var(--badge-bg)",
+                        border: "1px solid var(--border-subtle)",
+                        color: "var(--accent-cyan)",
+                      }}
+                    >
+                      <FaMapMarkerAlt size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Location
+                      </div>
+                      <div className="fw-semibold" style={{ color: "var(--text-primary)" }}>
+                        Indore, Madhya Pradesh, India
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Response Time */}
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                      style={{
+                        width: "44px",
+                        height: "44px",
+                        background: "var(--badge-bg)",
+                        border: "1px solid var(--border-subtle)",
+                        color: "var(--accent-emerald)",
+                      }}
+                    >
+                      <FaClock size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Response Time
+                      </div>
+                      <div className="fw-semibold" style={{ color: "var(--text-primary)" }}>
+                        Usually within 24 hours
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Social Links */}
+              <div className="pt-4 border-top" style={{ borderColor: "var(--border-subtle)" }}>
+                <div style={{ fontSize: "0.82rem", color: "var(--text-muted)", fontWeight: 700, marginBottom: "12px" }}>
+                  FIND ME ON SOCIALS
+                </div>
+                <div className="d-flex gap-2">
+                  <a
+                    href="https://github.com/MKumravat7722"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm d-flex align-items-center justify-content-center rounded-3"
+                    style={{
+                      width: "42px",
+                      height: "42px",
+                      background: "var(--badge-bg)",
+                      border: "1px solid var(--border-subtle)",
+                      color: "var(--text-primary)",
+                      transition: "all 0.2s ease",
+                    }}
+                    aria-label="GitHub"
+                  >
+                    <FaGithub size={18} />
+                  </a>
+
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm d-flex align-items-center justify-content-center rounded-3"
+                    style={{
+                      width: "42px",
+                      height: "42px",
+                      background: "var(--badge-bg)",
+                      border: "1px solid var(--border-subtle)",
+                      color: "var(--text-primary)",
+                      transition: "all 0.2s ease",
+                    }}
+                    aria-label="LinkedIn"
+                  >
+                    <FaLinkedin size={18} />
+                  </a>
+
+                  <a
+                    href="https://twitter.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-sm d-flex align-items-center justify-content-center rounded-3"
+                    style={{
+                      width: "42px",
+                      height: "42px",
+                      background: "var(--badge-bg)",
+                      border: "1px solid var(--border-subtle)",
+                      color: "var(--text-primary)",
+                      transition: "all 0.2s ease",
+                    }}
+                    aria-label="Twitter"
+                  >
+                    <FaTwitter size={18} />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Contact Message Form */}
+          <div className="col-lg-7">
+            <div className="glass-card p-4 p-md-5 h-100">
+              <h3 className="fw-bold mb-3" style={{ color: "var(--text-primary)", fontSize: "1.4rem" }}>
+                Send a Message
+              </h3>
+              <p className="mb-4" style={{ color: "var(--text-secondary)", fontSize: "0.95rem" }}>
+                Fill out the form below and I’ll receive your message directly.
+              </p>
+
+              <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="form-label fw-semibold"
+                    style={{ color: "var(--text-primary)", fontSize: "0.88rem" }}
+                  >
+                    Your Name
                   </label>
                   <input
                     type="text"
-                    className="form-control custom-input"
                     id="name"
-                    placeholder="Your Name"
+                    required
+                    className="form-control"
+                    placeholder="e.g. John Doe"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    required
+                    style={{
+                      background: "var(--input-bg)",
+                      color: "var(--text-primary)",
+                      border: "1px solid var(--border-subtle)",
+                      borderRadius: "10px",
+                      padding: "12px 16px",
+                      fontSize: "0.95rem",
+                    }}
                   />
                 </div>
 
-                <div className="mb-3">
-                  <label htmlFor="email" className="form-label contact-label">
-                    Email
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="form-label fw-semibold"
+                    style={{ color: "var(--text-primary)", fontSize: "0.88rem" }}
+                  >
+                    Your Email
                   </label>
                   <input
                     type="email"
-                    className="form-control custom-input"
                     id="email"
-                    placeholder="Your Email"
+                    required
+                    className="form-control"
+                    placeholder="e.g. john@example.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    required
+                    style={{
+                      background: "var(--input-bg)",
+                      color: "var(--text-primary)",
+                      border: "1px solid var(--border-subtle)",
+                      borderRadius: "10px",
+                      padding: "12px 16px",
+                      fontSize: "0.95rem",
+                    }}
                   />
                 </div>
 
-                <div className="mb-3">
-                  <label htmlFor="message" className="form-label contact-label">
-                    Message
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="form-label fw-semibold"
+                    style={{ color: "var(--text-primary)", fontSize: "0.88rem" }}
+                  >
+                    Your Message
                   </label>
                   <textarea
-                    className="form-control custom-input"
                     id="message"
+                    required
                     rows="5"
-                    placeholder="Your Message"
+                    className="form-control"
+                    placeholder="Tell me about your project, team, or opportunity..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    required
-                  ></textarea>
+                    style={{
+                      background: "var(--input-bg)",
+                      color: "var(--text-primary)",
+                      border: "1px solid var(--border-subtle)",
+                      borderRadius: "10px",
+                      padding: "12px 16px",
+                      fontSize: "0.95rem",
+                      resize: "vertical",
+                    }}
+                  />
                 </div>
 
-                <div className="text-center">
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg px-5 py-2 btn-primary-custom"
-                    disabled={loading}
-                  >
-                    {loading ? "Sending..." : "Send Message"}
-                  </button>
-                </div>
-
+                {/* Status Message Alert */}
                 {status.message && (
-                  <div className="mt-3">
-                    <div className={status.type === "success" ? "status-success" : "status-error"}>
-                      {status.message}
-                    </div>
+                  <div
+                    className="p-3 rounded-3 d-flex align-items-center gap-2"
+                    style={{
+                      background:
+                        status.type === "success"
+                          ? "rgba(16, 185, 129, 0.12)"
+                          : "rgba(239, 68, 68, 0.12)",
+                      border: `1px solid ${
+                        status.type === "success"
+                          ? "rgba(16, 185, 129, 0.4)"
+                          : "rgba(239, 68, 68, 0.4)"
+                      }`,
+                      color:
+                        status.type === "success"
+                          ? "var(--accent-emerald)"
+                          : "var(--accent-rose)",
+                      fontSize: "0.9rem",
+                    }}
+                  >
+                    {status.type === "success" ? (
+                      <FaCheckCircle size={16} className="flex-shrink-0" />
+                    ) : (
+                      <FaExclamationCircle size={16} className="flex-shrink-0" />
+                    )}
+                    <span>{status.message}</span>
                   </div>
                 )}
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="btn-modern-primary w-100"
+                    style={{ padding: "14px 28px" }}
+                  >
+                    {loading ? (
+                      <span>Sending Message...</span>
+                    ) : (
+                      <>
+                        <span>Send Message</span> <FaPaperPlane size={15} />
+                      </>
+                    )}
+                  </button>
+                </div>
               </form>
             </div>
           </div>

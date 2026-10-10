@@ -1,95 +1,202 @@
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from "react-icons/fa";
-import footerBg from "../assets/project.jpg";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaArrowUp, FaHeart, FaCode } from "react-icons/fa";
 import { getHomeData } from "../api/api";
 
 export default function Footer() {
   const [homeData, setHomeData] = useState({
-    name: "",
-    title: "",
-    subtitle: "",
+    name: "Mohit Kumravat",
+    title: "Full Stack Developer",
   });
 
   useEffect(() => {
     getHomeData()
-      .then((res) => setHomeData(res.data))
-      .catch((err) => console.error(err));
+      .then((res) => {
+        if (res?.data && Object.keys(res.data).length > 0) {
+          setHomeData(res.data);
+        }
+      })
+      .catch((err) => console.error("Footer fallback active", err));
   }, []);
 
+  const scrollToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <footer
-      className="py-5 text-white position-relative"
+      className="py-5 position-relative border-top"
       style={{
-        backgroundImage: `url(${footerBg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-        minHeight: "150px",
+        background: "var(--bg-body)",
+        borderColor: "var(--border-subtle)",
+        transition: "all 0.3s ease",
       }}
     >
-      <style>{`
-        .footer-overlay { position:absolute; inset:0; background: rgba(0,0,0,0.55); z-index:0; }
-        .footer-icon { color: rgba(255,255,255,0.9); transition: color .18s ease, transform .18s ease; }
-        .footer-icon:hover { color: #fbbf24; transform: translateY(-3px); }
-        .footer-link { color: rgba(255,255,255,0.92); text-decoration:none; }
-        .footer-link:hover { color: #fde68a; text-decoration:underline; }
-      `}</style>
+      <div className="container position-relative" style={{ zIndex: 1 }}>
+        <div className="row g-4 align-items-center justify-content-between mb-4">
+          {/* Brand & Tagline */}
+          <div className="col-md-5 text-center text-md-start">
+            <a
+              href="#home"
+              onClick={scrollToTop}
+              className="d-inline-flex align-items-center gap-2 text-decoration-none mb-2"
+              style={{ color: "var(--text-primary)" }}
+            >
+              <div
+                className="d-flex align-items-center justify-content-center rounded-3"
+                style={{
+                  width: "32px",
+                  height: "32px",
+                  background: "var(--gradient-primary)",
+                  color: "#ffffff",
+                }}
+              >
+                <FaCode size={16} />
+              </div>
+              <span className="fw-bold fs-5 tracking-tight">
+                Mohit<span style={{ color: "var(--accent-cyan)" }}>.dev</span>
+              </span>
+            </a>
+            <p
+              className="mb-0"
+              style={{
+                color: "var(--text-secondary)",
+                fontSize: "0.9rem",
+                maxWidth: "360px",
+              }}
+            >
+              Full Stack Developer specializing in Ruby on Rails & React. Engineering scalable architectures and modern web apps.
+            </p>
+          </div>
 
-      <div className="footer-overlay" />
+          {/* Quick Nav Links */}
+          <div className="col-md-4 text-center">
+            <div className="d-flex flex-wrap justify-content-center gap-3">
+              {[
+                { name: "About", href: "#about" },
+                { name: "Experience", href: "#experience" },
+                { name: "Projects", href: "#projects" },
+                { name: "Skills", href: "#skills" },
+                { name: "Services", href: "#services" },
+                { name: "Contact", href: "#contact" },
+              ].map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-decoration-none"
+                  style={{
+                    color: "var(--text-secondary)",
+                    fontSize: "0.88rem",
+                    fontWeight: 600,
+                    transition: "color 0.2s ease",
+                  }}
+                  onMouseEnter={(e) => (e.target.style.color = "var(--accent-cyan)")}
+                  onMouseLeave={(e) => (e.target.style.color = "var(--text-secondary)")}
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
+          </div>
 
-      <div className="container text-center position-relative" style={{ zIndex: 1 }}>
-        <p className="mb-1" style={{ fontSize: 14 }}>
-          © {new Date().getFullYear()} {homeData.name}. All rights reserved.
-        </p>
-        <p className="mb-3" style={{ color: "rgba(255,255,255,0.85)", marginBottom: 16 }}>
-          Thank you for visiting my portfolio! Let's connect.
-        </p>
+          {/* Social Icons & Back to Top */}
+          <div className="col-md-3 text-center text-md-end">
+            <div className="d-flex justify-content-center justify-content-md-end align-items-center gap-2 mb-2">
+              <a
+                href="https://github.com/MKumravat7722"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="btn btn-sm d-flex align-items-center justify-content-center rounded-circle"
+                style={{
+                  width: "38px",
+                  height: "38px",
+                  background: "var(--badge-bg)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--text-primary)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <FaGithub size={17} />
+              </a>
 
-        <div className="d-flex justify-content-center align-items-center" style={{ gap: 20 }}>
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="footer-icon"
-          >
-            <FaGithub size={22} />
-          </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="btn btn-sm d-flex align-items-center justify-content-center rounded-circle"
+                style={{
+                  width: "38px",
+                  height: "38px",
+                  background: "var(--badge-bg)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--text-primary)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <FaLinkedin size={17} />
+              </a>
 
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="footer-icon"
-          >
-            <FaLinkedin size={22} />
-          </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter"
+                className="btn btn-sm d-flex align-items-center justify-content-center rounded-circle"
+                style={{
+                  width: "38px",
+                  height: "38px",
+                  background: "var(--badge-bg)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--text-primary)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <FaTwitter size={17} />
+              </a>
 
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Twitter"
-            className="footer-icon"
-          >
-            <FaTwitter size={22} />
-          </a>
+              <a
+                href="mailto:mohitkumravat22@gmail.com"
+                aria-label="Email"
+                className="btn btn-sm d-flex align-items-center justify-content-center rounded-circle"
+                style={{
+                  width: "38px",
+                  height: "38px",
+                  background: "var(--badge-bg)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--text-primary)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <FaEnvelope size={17} />
+              </a>
+            </div>
 
-          <a
-            href="mailto:your.email@example.com"
-            aria-label="Email"
-            className="footer-icon"
-          >
-            <FaEnvelope size={22} />
-          </a>
+            <div>
+              <a
+                href="#home"
+                onClick={scrollToTop}
+                className="btn btn-link btn-sm text-decoration-none p-0 d-inline-flex align-items-center gap-1"
+                style={{ color: "var(--accent-cyan)", fontSize: "0.84rem", fontWeight: 600 }}
+              >
+                Back to Top <FaArrowUp size={11} />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-3">
-          <a href="#" className="footer-link" aria-label="Back to top">
-            Back to Top ↑
-          </a>
+        {/* Bottom Copyright & Credit Bar */}
+        <div
+          className="pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-center"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
+          <div style={{ color: "var(--text-muted)", fontSize: "0.82rem" }}>
+            © {new Date().getFullYear()} {homeData.name || "Mohit Kumravat"}. All rights reserved.
+          </div>
+          <div style={{ color: "var(--text-muted)", fontSize: "0.82rem" }}>
+            Crafted with React, Ruby on Rails & Modern Web Standards
+          </div>
         </div>
       </div>
     </footer>

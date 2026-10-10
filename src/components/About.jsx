@@ -1,21 +1,32 @@
-import { useEffect, useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useEffect, useState } from "react";
+import {
+  FaMapMarkerAlt,
+  FaEnvelope,
+  FaCalendarAlt,
+  FaBriefcase,
+  FaGraduationCap,
+  FaDownload,
+  FaCheckCircle,
+  FaServer,
+  FaReact,
+  FaShieldAlt,
+  FaRocket,
+} from "react-icons/fa";
+import profileImage from "../assets/profile.png";
 import profilePlaceholder from "../assets/profile.jpg";
 import { getProfile } from "../api/api";
-import profileImage from "../assets/profile.png";
 
 export default function About() {
-  // ✅ Hardcoded fallback data
   const [profile, setProfile] = useState({
     name: "Mohit Kumravat",
     email: "mohitkumravat22@gmail.com",
     dob: "2002-05-10",
     location: "Indore, India",
-    bio: "Full Stack Developer with 2+ years of hands-on experience in Ruby on Rails, ReactJS, and PostgreSQL. Passionate about solving real-world problems with clean code, scalable design, and modern DevOps practices.",
-    experience: "2+ Years",
-    availability: "Open for full-time and freelance opportunities",
+    bio: "Full Stack Developer with 3+ years of hands-on experience in Ruby on Rails, ReactJS, and PostgreSQL. Passionate about solving real-world problems with clean code, scalable architecture, and automated DevOps workflows.",
+    experience: "3+ Years",
+    availability: "Open for full-time & freelance opportunities",
     profile_image_url: profileImage,
-    resume_url: "",
+    resume_url: "/Mohit_Kumravat_Resume.pdf",
   });
 
   useEffect(() => {
@@ -25,6 +36,7 @@ export default function About() {
           setProfile((prev) => ({
             ...prev,
             ...res.data,
+            resume_url: res.data.resume_url || "/Mohit_Kumravat_Resume.pdf",
           }));
         }
       })
@@ -33,104 +45,287 @@ export default function About() {
       });
   }, []);
 
+  const strengths = [
+    {
+      icon: <FaServer style={{ color: "var(--accent-cyan)" }} size={24} />,
+      title: "Scalable Backend Architecture",
+      desc: "Architecting clean Ruby on Rails APIs, complex relational schemas in PostgreSQL, background jobs, and caching.",
+    },
+    {
+      icon: <FaReact style={{ color: "var(--accent-purple)" }} size={24} />,
+      title: "Interactive React UI & HAML",
+      desc: "Creating reusable component hierarchies, reactive client state, and seamless user conversion flows.",
+    },
+    {
+      icon: <FaShieldAlt style={{ color: "#34d399" }} size={24} />,
+      title: "Secure Payments & Integrations",
+      desc: "Implementing Stripe checkout, 2FA authentication, Twilio SMS alerts, and real-time Pusher feeds.",
+    },
+    {
+      icon: <FaRocket style={{ color: "#fb7185" }} size={24} />,
+      title: "DevOps & Automated Testing",
+      desc: "Setting up CI/CD GitHub Actions, Docker containers, and test coverage using RSpec and Capybara.",
+    },
+  ];
+
   return (
     <section
       id="about"
-      className="py-5 text-white"
+      className="py-20 position-relative"
       style={{
-        background:
-          "linear-gradient(135deg,#071124 0%, #0b2540 55%, #06202a 100%)",
+        background: "var(--bg-surface)",
+        paddingTop: "90px",
+        paddingBottom: "90px",
       }}
     >
-      <style>{`
-        .about-card {
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.04);
-          backdrop-filter: blur(4px);
-        }
-        .profile-img {
-          width:200px; height:200px; object-fit:cover;
-          transition: transform .3s ease, box-shadow .3s ease;
-          box-shadow: 0 8px 24px rgba(2,6,23,0.5);
-        }
-        .profile-img:hover { transform: translateY(-6px) scale(1.03); }
-        .name-gradient {
-          background: linear-gradient(90deg,#60a5fa,#7c3aed,#fb7185);
-          -webkit-background-clip:text; background-clip:text; color:transparent;
-        }
-        .skill-badge {
-          display:inline-block;
-          margin:6px 6px 6px 0;
-          padding:6px 10px;
-          font-size:0.85rem;
-          border-radius:999px;
-          background: rgba(255,255,255,0.03);
-          border: 1px solid rgba(255,255,255,0.03);
-          color: #e6f0ff;
-        }
-        .card-meta { color: rgba(255,255,255,0.9); }
-        @media (max-width:767px) {
-          .profile-img { width:140px; height:140px; }
-        }
-      `}</style>
+      <div className="container position-relative" style={{ zIndex: 1 }}>
+        {/* Section Header */}
+        <div className="text-center">
+          <span className="section-tag">About Me</span>
+          <h2 className="section-title">
+            Engineering with <span className="text-gradient">Purpose & Precision</span>
+          </h2>
+          <p className="section-subtitle">
+            Bridging robust backend engineering with intuitive, responsive frontend interfaces.
+          </p>
+        </div>
 
-      <div className="container py-5">
-        <h2 className="text-center display-4 fw-bold mb-5">About Me</h2>
-
-        <div className="card about-card text-white shadow-lg p-4 rounded-4 border-0">
-          <div className="row align-items-center">
-            <div className="col-md-4 text-center mb-4 mb-md-0">
-              <img
-                src={profile.profile_image_url || profilePlaceholder}
-                alt={profile.name}
-                className="img-fluid rounded-circle border border-3 border-info profile-img"
-              />
-            </div>
-
-            <div className="col-md-8">
-              <h3 className="fw-bold name-gradient">{profile.name}</h3>
-
-              <p className="lead mt-3 card-meta">{profile.bio}</p>
-
-              <div className="row text-start mt-4 card-meta">
-                <div className="col-6 mb-2">
-                  <strong className="text-info">Experience:</strong>{" "}
-                  {profile.experience}
-                </div>
-                <div className="col-6 mb-2">
-                  <strong className="text-info">Location:</strong>{" "}
-                  {profile.location}
-                </div>
-                <div className="col-6 mb-2">
-                  <strong className="text-info">Email:</strong>{" "}
-                  <a
-                    className="card-meta"
-                    href={`mailto:${profile.email}`}
+        {/* Main Bento Layout */}
+        <div className="row g-4 align-items-stretch">
+          {/* Left Column: Profile Card */}
+          <div className="col-lg-5">
+            <div className="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div className="text-center mb-4">
+                  <div
+                    className="position-relative d-inline-block p-1 rounded-circle mb-3"
+                    style={{
+                      background: "var(--gradient-primary)",
+                      boxShadow: "0 8px 30px var(--accent-cyan-glow)",
+                    }}
                   >
-                    {profile.email}
-                  </a>
+                    <img
+                      src={profile.profile_image_url || profilePlaceholder}
+                      alt={profile.name}
+                      className="rounded-circle object-fit-cover"
+                      style={{
+                        width: "160px",
+                        height: "160px",
+                        backgroundColor: "var(--bg-surface)",
+                      }}
+                    />
+                  </div>
+                  <h3 className="fw-bold mb-1" style={{ color: "var(--text-primary)" }}>
+                    {profile.name}
+                  </h3>
+                  <div
+                    className="fw-semibold"
+                    style={{ color: "var(--accent-cyan)", fontSize: "0.95rem" }}
+                  >
+                    Full Stack Developer
+                  </div>
                 </div>
-                <div className="col-6 mb-2">
-                  <strong className="text-info">DOB:</strong>{" "}
-                  {profile.dob}
-                </div>
-                <div className="col-12 mb-2">
-                  <strong className="text-info">Available:</strong>{" "}
-                  {profile.availability}
+
+                <p
+                  className="mb-4"
+                  style={{
+                    color: "var(--text-secondary)",
+                    lineHeight: 1.7,
+                    fontSize: "0.98rem",
+                  }}
+                >
+                  {profile.bio}
+                </p>
+
+                {/* Details List */}
+                <div className="d-flex flex-column gap-3 mb-4">
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "var(--badge-bg)",
+                        color: "var(--accent-cyan)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <FaBriefcase size={15} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Experience
+                      </div>
+                      <div style={{ color: "var(--text-primary)", fontWeight: 600 }}>
+                        {profile.experience}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "var(--badge-bg)",
+                        color: "var(--accent-cyan)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <FaMapMarkerAlt size={15} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Location
+                      </div>
+                      <div style={{ color: "var(--text-primary)", fontWeight: 600 }}>
+                        {profile.location}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "var(--badge-bg)",
+                        color: "var(--accent-cyan)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <FaEnvelope size={15} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Email
+                      </div>
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="text-decoration-none"
+                        style={{ color: "var(--text-primary)", fontWeight: 600 }}
+                      >
+                        {profile.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-circle"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "var(--badge-bg)",
+                        color: "var(--accent-emerald)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <FaCheckCircle size={15} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", textTransform: "uppercase", fontWeight: 700 }}>
+                        Availability
+                      </div>
+                      <div style={{ color: "var(--text-primary)", fontWeight: 600 }}>
+                        {profile.availability}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {profile.resume_url && (
-                <a
-                  href={profile.resume_url}
-                  className="btn btn-outline-info text-white fw-semibold mt-3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                >
-                  Download Resume
-                </a>
-              )}
+              <div>
+                {profile.resume_url ? (
+                  <a
+                    href={profile.resume_url}
+                    className="btn-modern-primary w-100 text-center"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="Mohit_Kumravat_Resume.pdf"
+                  >
+                    <FaDownload size={14} /> Download Resume
+                  </a>
+                ) : (
+                  <a
+                    href="#contact"
+                    className="btn-modern-primary w-100 text-center"
+                  >
+                    Request Resume / CV
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Strengths & Highlights */}
+          <div className="col-lg-7 d-flex flex-column gap-4">
+            {/* Quick Metrics Bar */}
+            <div className="glass-card p-4">
+              <div className="row g-3 text-center">
+                <div className="col-sm-4">
+                  <div className="fw-bold fs-2 text-gradient">3+</div>
+                  <div style={{ color: "var(--text-secondary)", fontSize: "0.85rem", fontWeight: 600 }}>
+                    Years Active Dev
+                  </div>
+                </div>
+                <div className="col-sm-4 border-start border-end" style={{ borderColor: "var(--border-subtle)" }}>
+                  <div className="fw-bold fs-2 text-gradient">6+</div>
+                  <div style={{ color: "var(--text-secondary)", fontSize: "0.85rem", fontWeight: 600 }}>
+                    Shipped Projects
+                  </div>
+                </div>
+                <div className="col-sm-4">
+                  <div className="fw-bold fs-2 text-gradient">B.Tech</div>
+                  <div style={{ color: "var(--text-secondary)", fontSize: "0.85rem", fontWeight: 600 }}>
+                    Computer Science
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Strengths 2x2 Grid */}
+            <div className="row g-3">
+              {strengths.map((item, idx) => (
+                <div key={idx} className="col-sm-6">
+                  <div className="glass-card p-4 h-100">
+                    <div className="mb-3">{item.icon}</div>
+                    <h4
+                      className="fw-bold mb-2"
+                      style={{ fontSize: "1.05rem", color: "var(--text-primary)" }}
+                    >
+                      {item.title}
+                    </h4>
+                    <p
+                      className="mb-0"
+                      style={{
+                        fontSize: "0.88rem",
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.6,
+                      }}
+                    >
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* What I Deliver Banner */}
+            <div
+              className="glass-card p-4"
+              style={{
+                borderLeft: "4px solid var(--accent-cyan)",
+              }}
+            >
+              <h4 className="fw-bold mb-2 fs-6" style={{ color: "var(--text-primary)" }}>
+                Engineering Values
+              </h4>
+              <p className="mb-0" style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>
+                I believe in writing clean, readable, self-documenting code backed by solid automated tests. Whether implementing dynamic payment flows or designing resilient database schemas, I focus on business goals, speed, and long-term maintainability.
+              </p>
             </div>
           </div>
         </div>

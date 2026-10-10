@@ -1,103 +1,161 @@
 import React, { useEffect, useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import { getServices } from "../api/api"; 
+import {
+  FaLaptopCode,
+  FaServer,
+  FaCloud,
+  FaDatabase,
+  FaMobileAlt,
+  FaVial,
+  FaCheckCircle,
+} from "react-icons/fa";
+import { getServices } from "../api/api";
 
 export default function Services() {
-
-  // ✅ Hard-coded fallback services
   const [services, setServices] = useState([
     {
       title: "Full Stack Web Application Development",
       description:
-        "Building complete web applications from backend to frontend using Ruby on Rails and ReactJS. Ensuring responsive design, RESTful APIs, secure authentication, and high performance across the stack.",
-      icon_url: "",
+        "Building end-to-end web applications from database architecture to responsive frontend UIs using Ruby on Rails and ReactJS. Prioritizing modular code, secure authentication, and high performance.",
+      icon: <FaLaptopCode size={26} style={{ color: "var(--accent-cyan)" }} />,
+      features: ["Rails 7 MVC & APIs", "React SPAs & Components", "Secure Auth & 2FA"],
     },
     {
       title: "Custom API Development & Integration",
       description:
-        "Designing and developing scalable REST APIs and integrating third-party services like Twilio (SMS), Stripe (Payments), and Google APIs (Calendar, Gmail) for enhanced functionality.",
-      icon_url: "",
+        "Designing and developing scalable RESTful APIs and integrating third-party services like Stripe (payments), Twilio (SMS), Pusher (WebSockets), and cloud services for robust workflow automation.",
+      icon: <FaServer size={26} style={{ color: "var(--accent-purple)" }} />,
+      features: ["RESTful API Architecture", "Stripe & Twilio Integration", "Real-Time WebSockets"],
     },
     {
-      title: "DevOps, Deployment & Automation",
+      title: "DevOps, Deployment & Cloud Automation",
       description:
-        "Automating build, test, and deploy processes using Docker and GitHub Actions. Experienced in deploying and managing applications on AWS EC2, S3, and Heroku environments.",
-      icon_url: "",
+        "Automating build, test, and release cycles using Docker containers and GitHub Actions CI/CD. Deploying and managing applications across AWS EC2, S3, and Heroku with zero downtime.",
+      icon: <FaCloud size={26} style={{ color: "var(--accent-emerald)" }} />,
+      features: ["GitHub Actions CI/CD", "Docker Containerization", "AWS EC2 & Heroku Deploys"],
     },
     {
       title: "Database Architecture & Performance Tuning",
       description:
-        "Designing normalized database schemas and writing optimized SQL queries. Managing migrations, indexing, and performance improvements in PostgreSQL and MySQL.",
-      icon_url: "",
+        "Designing normalized schemas, managing complex migrations, and writing optimized SQL queries in PostgreSQL and MySQL. Indexing and caching strategies for sub-second query execution.",
+      icon: <FaDatabase size={26} style={{ color: "#38bdf8" }} />,
+      features: ["PostgreSQL Schema Design", "Query Optimization & Indexing", "Active Record Associations"],
     },
     {
-      title: "Frontend UI Development",
+      title: "Frontend UI Development & Design Systems",
       description:
-        "Developing responsive and user-friendly interfaces using ReactJS, Bootstrap, and Tailwind CSS. Focusing on clean layouts, accessibility, and interactive design for a better user experience.",
-      icon_url: "",
+        "Developing responsive, accessible, and user-centric interfaces using ReactJS, Tailwind CSS, and Bootstrap. Turning wireframes and concepts into seamless, mobile-friendly experiences.",
+      icon: <FaMobileAlt size={26} style={{ color: "#fb7185" }} />,
+      features: ["Tailwind & Bootstrap UI", "Mobile-First Design", "Smooth Micro-Interactions"],
     },
     {
-      title: "Testing & Quality Assurance",
+      title: "Testing & Automated Quality Assurance",
       description:
-        "Implementing automated test suites using RSpec and Capybara to ensure reliable, bug-free, and maintainable applications before deployment.",
-      icon_url: "",
+        "Implementing automated test suites with RSpec and Capybara to ensure reliable, regression-free, and maintainable applications with confident delivery cycles.",
+      icon: <FaVial size={26} style={{ color: "#f59e0b" }} />,
+      features: ["RSpec Unit & Request Tests", "Capybara Feature Specs", "Test-Driven Development"],
     },
   ]);
 
   useEffect(() => {
     getServices()
       .then((res) => {
-        // ✅ Override only if API returns valid list
         if (Array.isArray(res?.data) && res.data.length > 0) {
-          setServices(res.data);
+          setServices((prev) =>
+            res.data.map((s, idx) => ({
+              ...s,
+              icon: prev[idx % prev.length]?.icon || <FaLaptopCode size={26} style={{ color: "var(--accent-cyan)" }} />,
+              features: s.features || ["Production Ready", "Clean Architecture", "Scalable Solution"],
+            }))
+          );
         }
       })
       .catch((err) => {
-        console.error("Services API failed, using fallback data", err);
+        console.error("Services API fallback active", err);
       });
   }, []);
 
   return (
-    <section id="services" className="py-20 bg-dark text-white bg-color">
-      <style>{`
-        .service-card {
-          background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 100%);
-          border: none;
-          color: #fff;
-          transition: transform .18s ease, box-shadow .18s ease;
-          box-shadow: 0 8px 30px rgba(0,0,0,0.45);
-        }
-        .service-card:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-        }
-        .service-card img {
-          filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
-        }
-      `}</style>
+    <section
+      id="services"
+      className="py-20 position-relative"
+      style={{
+        background: "var(--bg-surface)",
+        paddingTop: "90px",
+        paddingBottom: "90px",
+      }}
+    >
+      <div className="container position-relative" style={{ zIndex: 1 }}>
+        {/* Section Header */}
+        <div className="text-center">
+          <span className="section-tag">What I Offer</span>
+          <h2 className="section-title">
+            Engineering <span className="text-gradient">Services</span>
+          </h2>
+          <p className="section-subtitle">
+            Delivering robust full-stack engineering, cloud deployments, and scalable digital solutions tailored to modern business requirements.
+          </p>
+        </div>
 
-      <div className="container">
-        <h2 className="text-center display-4 fw-bold mb-5">My Services</h2>
-
-        <div className="row">
+        {/* Services Cards Grid */}
+        <div className="row g-4 align-items-stretch">
           {services.map((service, index) => (
-            <div key={index} className="col-md-4 mb-4">
-              <div className="card service-card text-white h-100 text-center p-4 shadow-lg rounded-4 align-items-center">
-                {service.icon_url && (
-                  <img
-                    src={service.icon_url}
-                    alt={service.title}
-                    className="mb-3"
+            <div key={index} className="col-lg-4 col-md-6">
+              <div className="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  {/* Service Icon */}
+                  <div
+                    className="d-inline-flex align-items-center justify-content-center rounded-3 p-3 mb-4"
                     style={{
-                      width: "80px",
-                      height: "80px",
-                      objectFit: "contain",
+                      background: "var(--badge-bg)",
+                      border: "1px solid var(--border-subtle)",
+                      boxShadow: "0 4px 15px var(--accent-cyan-glow)",
                     }}
-                  />
-                )}
+                  >
+                    {service.icon}
+                  </div>
 
-                <h4 className="fw-bold">{service.title}</h4>
-                <p>{service.description}</p>
+                  {/* Title & Description */}
+                  <h3
+                    className="fw-bold mb-3"
+                    style={{ fontSize: "1.2rem", color: "var(--text-primary)" }}
+                  >
+                    {service.title}
+                  </h3>
+                  <p
+                    className="mb-4"
+                    style={{
+                      color: "var(--text-secondary)",
+                      fontSize: "0.92rem",
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    {service.description}
+                  </p>
+                </div>
+
+                {/* Features Bullets */}
+                {service.features && (
+                  <div
+                    className="pt-3 border-top"
+                    style={{ borderColor: "var(--border-subtle)" }}
+                  >
+                    <ul className="list-unstyled d-flex flex-column gap-2 mb-0">
+                      {service.features.map((feat, fIdx) => (
+                        <li
+                          key={fIdx}
+                          className="d-flex align-items-center gap-2"
+                          style={{ fontSize: "0.84rem", color: "var(--text-secondary)" }}
+                        >
+                          <FaCheckCircle
+                            size={12}
+                            style={{ color: "var(--accent-cyan)", flexShrink: 0 }}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             </div>
           ))}
