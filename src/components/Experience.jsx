@@ -4,9 +4,23 @@ import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt, FaExternalLinkAlt, FaCheckC
 export default function Experience() {
   const experiences = [
     {
+      role: "Full Stack Developer (Node.js & React)",
+      company: "Harris Computer — VOMS",
+      period: "Present",
+      location: "Remote / Hybrid",
+      description:
+        "Working on the VOMS enterprise platform at Harris Computer using Node.js and React, focusing primarily on resolving ADA accessibility tickets and maintaining full-stack application features.",
+      highlights: [
+        "Delivered ADA accessibility compliance tickets across React UI modules—improving keyboard navigation, semantic HTML, ARIA attributes, focus management, and screen-reader support.",
+        "Built and maintained full-stack features and backend service integrations with Node.js and ReactJS.",
+        "Collaborated closely with QA and product engineering teams to verify accessibility standards and ship reliable updates.",
+      ],
+      techStack: ["Node.js", "ReactJS", "JavaScript (ES6+)", "ADA / WCAG Accessibility", "REST APIs", "HTML/CSS"],
+    },
+    {
       role: "Full Stack Developer",
       company: "Crunch Fitness",
-      period: "2023 – Present",
+      period: "2023 – Prior",
       location: "Remote / Hybrid",
       description:
         "Contributed to core member-facing web modules and high-conversion flows across the Crunch Fitness digital platform.",
@@ -22,6 +36,20 @@ export default function Experience() {
         { label: "Locations Directory", url: "https://www.crunch.com/locations/abilene" },
         { label: "Free Trial Pass", url: "https://www.crunch.com/free-trial" },
       ],
+    },
+    {
+      role: "Ruby on Rails & QA Automation Engineer",
+      company: "Giving Fire",
+      period: "2nd Client Project",
+      location: "Remote / Hybrid",
+      description:
+        "Contributed to the Giving Fire platform as my second client project, establishing the RSpec testing foundation, writing over 5,000 RSpec tests, and integrating a CI pipeline.",
+      highlights: [
+        "Set up and configured the RSpec testing environment from the ground up to support reliable local and automated test execution.",
+        "Authored 5,000+ RSpec test cases across the codebase to validate core business logic and prevent regressions.",
+        "Integrated a Continuous Integration (CI) pipeline on the project to automatically run the RSpec suite and enforce build quality on every code change.",
+      ],
+      techStack: ["Ruby on Rails", "RSpec", "CI Pipeline", "Automated Testing", "Test Environment Setup"],
     },
     {
       role: "Full Stack Engineer",

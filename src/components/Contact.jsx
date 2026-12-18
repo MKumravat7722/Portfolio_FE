@@ -67,7 +67,7 @@ export default function Contact() {
             Let's <span className="text-gradient">Connect & Build</span>
           </h2>
           <p className="section-subtitle">
-            Have a project in mind, an engineering opportunity, or just want to discuss Ruby on Rails & React architecture? My inbox is always open.
+            Have a project in mind, an engineering opportunity, or just want to discuss Ruby on Rails, Node.js & React architecture? My inbox is always open.
           </p>
         </div>
 

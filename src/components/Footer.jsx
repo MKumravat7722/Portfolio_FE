@@ -65,7 +65,7 @@ export default function Footer() {
                 maxWidth: "360px",
               }}
             >
-              Full Stack Developer specializing in Ruby on Rails & React. Engineering scalable architectures and modern web apps.
+              Full Stack Developer specializing in Ruby on Rails, Node.js & React. Engineering scalable architectures and modern web apps.
             </p>
           </div>
 
@@ -195,7 +195,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {homeData.name || "Mohit Kumravat"}. All rights reserved.
           </div>
           <div style={{ color: "var(--text-muted)", fontSize: "0.82rem" }}>
-            Crafted with React, Ruby on Rails & Modern Web Standards
+            Crafted with React, Node.js, Ruby on Rails & Modern Web Standards
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FaArrowRight, FaPaperPlane, FaGithub, FaLinkedin, FaEnvelope, FaFileDownload } from "react-icons/fa";
-import { SiRubyonrails, SiReact, SiPostgresql, SiDocker } from "react-icons/si";
+import { SiRubyonrails, SiNodedotjs, SiReact, SiPostgresql, SiDocker } from "react-icons/si";
 import profileImg from "../assets/profile.png";
 import { getHomeData } from "../api/api";
 
@@ -8,9 +8,9 @@ export default function Home() {
   const [homeData, setHomeData] = useState({
     name: "Mohit Kumravat",
     title: "Full Stack Developer",
-    subtitle: "Building modern, scalable web apps with Ruby on Rails and React",
+    subtitle: "Building modern, scalable web apps with Ruby on Rails, Node.js, and React",
     description:
-      "Passionate Full Stack Developer specializing in Ruby on Rails, ReactJS, and PostgreSQL. With 3+ years of production experience, I design robust RESTful APIs, high-converting member experiences, and automated CI/CD pipelines.",
+      "Passionate Full Stack Developer specializing in Ruby on Rails, Node.js, ReactJS, and PostgreSQL. With 3+ years of production experience, I design robust RESTful APIs, accessible enterprise interfaces, and automated CI/CD pipelines.",
   });
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export default function Home() {
               className="fs-4 fw-semibold mb-3"
               style={{ color: "var(--accent-cyan)" }}
             >
-              {homeData.title} &nbsp;•&nbsp; <span style={{ color: "var(--text-secondary)" }}>Ruby on Rails & React</span>
+              {homeData.title} &nbsp;•&nbsp; <span style={{ color: "var(--text-secondary)" }}>Ruby on Rails, Node.js & React</span>
             </h2>
 
             {/* Bio description */}
@@ -191,7 +191,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="col-4">
-                <div className="fw-bold fs-3 text-gradient">6+</div>
+                <div className="fw-bold fs-3 text-gradient">10+</div>
                 <div style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>
                   Full-Stack Projects
                 </div>
@@ -266,6 +266,7 @@ export default function Home() {
                   <div className="ps-3" style={{ color: "var(--text-secondary)" }}>
                     <span style={{ color: "var(--accent-cyan)" }}>skills:</span> [
                     <span style={{ color: "#34d399" }}>"Rails"</span>,{" "}
+                    <span style={{ color: "#34d399" }}>"Node.js"</span>,{" "}
                     <span style={{ color: "#34d399" }}>"React"</span>,{" "}
                     <span style={{ color: "#34d399" }}>"PostgreSQL"</span>]
                   </div>
@@ -294,6 +295,25 @@ export default function Home() {
               >
                 <SiRubyonrails size={20} />
                 <span style={{ color: "var(--text-primary)" }}>Rails 7</span>
+              </div>
+
+              <div
+                className="position-absolute d-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-lg animate-float"
+                style={{
+                  top: "45%",
+                  left: "-30px",
+                  animationDelay: "0.8s",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--border-hover)",
+                  color: "#22c55e",
+                  backdropFilter: "blur(12px)",
+                  zIndex: 2,
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
+                }}
+              >
+                <SiNodedotjs size={18} />
+                <span style={{ color: "var(--text-primary)" }}>Node.js</span>
               </div>
 
               <div

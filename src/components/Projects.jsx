@@ -6,16 +6,59 @@ import {
   FaLock,
   FaCheckCircle,
   FaDumbbell,
-  FaCreditCard,
   FaServer,
-  FaPaw,
-  FaGraduationCap,
   FaRocket,
   FaCodeBranch,
+  FaShoppingBag,
+  FaStore,
+  FaPills,
+  FaSchool,
+  FaNewspaper,
+  FaBook,
+  FaLeaf,
+  FaTicketAlt,
+  FaUniversalAccess,
+  FaImages,
+  FaTimes,
 } from "react-icons/fa";
 import { getProjects } from "../api/api";
+import kumrawatStoreHome from "../assets/kumrawat-store-home.png";
+import kumrawatStoreProducts from "../assets/kumrawat-store-products.png";
+import crunchJoinPlans from "../assets/crunch-join-plans.png";
+import crunchJoinCheckout from "../assets/crunch-join-checkout.png";
+import crunchFreeTrial from "../assets/crunch-free-trial.png";
 
 const defaultProjects = [
+  {
+    id: "harris-voms",
+    title: "Harris Computer — VOMS Platform",
+    category: "Node.js & React",
+    featured: true,
+    badgeText: "Current Role",
+    urlPreview: "harriscomputer.voms",
+    icon: <FaUniversalAccess size={20} />,
+    iconBg: "rgba(34, 197, 94, 0.12)",
+    iconColor: "#16a34a",
+    accent: "#22c55e",
+    description:
+      "Full-stack enterprise web development on the Harris Computer VOMS platform using Node.js and React, with primary focus on delivering ADA accessibility compliance tickets.",
+    highlights: [
+      "Resolved ADA / WCAG accessibility tickets across React modules (keyboard navigation, ARIA, screen-reader support)",
+      "Developed and maintained Node.js backend services and RESTful API integrations",
+      "Collaborated with QA and product teams to ensure production stability and compliance",
+    ],
+    techStack: [
+      "Node.js",
+      "ReactJS",
+      "JavaScript (ES6+)",
+      "ADA / WCAG Accessibility",
+      "REST APIs",
+      "HTML/CSS",
+    ],
+    liveUrl: null,
+    githubUrl: null,
+    statusLabel: "Enterprise Production",
+  },
   {
     id: "crunch-fitness",
     title: "Crunch Fitness Web Platform",
@@ -42,164 +85,312 @@ const defaultProjects = [
       "JavaScript",
       "HTML/CSS",
     ],
-    // Only Crunch Fitness has real active live production links
+    screenshots: [
+      { label: "Join Plans", src: crunchJoinPlans },
+      { label: "Checkout", src: crunchJoinCheckout },
+      { label: "Free Trial", src: crunchFreeTrial },
+    ],
+    // Crunch Fitness verified production links
     liveLinks: [
-      { label: "Join Flow", url: "https://www.crunch.com/join/abilene" },
-      { label: "Locations", url: "https://www.crunch.com/locations/abilene" },
+      { label: "Join Plans", url: "https://www.crunch.com/join/portland-me" },
+      { label: "Checkout", url: "https://www.crunch.com/join/portland-me?plan=Peak%20Results&payment_type=Monthly" },
       { label: "Free Trial", url: "https://www.crunch.com/free-trial" },
     ],
-    liveUrl: "https://www.crunch.com/locations/abilene",
+    liveUrl: "https://www.crunch.com/join/portland-me",
     githubUrl: null,
   },
   {
-    id: "payment-platform",
-    title: "Business Payment & Transaction Platform",
+    id: "pujan-samagri",
+    title: "Kumrawat Store — Pooja & Groceries E-Commerce",
     category: "Full Stack",
     featured: true,
-    badgeText: "FinTech Architecture",
-    urlPreview: "payment-platform.api",
-    icon: <FaCreditCard size={20} />,
+    badgeText: "E-Commerce",
+    urlPreview: "github.com/MKumravat7722/Pujan-samgri-project",
+    icon: <FaShoppingBag size={20} />,
+    iconBg: "rgba(249, 115, 22, 0.12)",
+    iconColor: "#ea580c",
+    accent: "#f97316",
+    description:
+      "Full-stack e-commerce storefront and admin platform built for our family business (Kumrawat Poojan Samagri & Kirana Store) using a Ruby on Rails API backend and a React + Vite + Tailwind CSS frontend.",
+    highlights: [
+      "Storefront with multi-category & price filtering across Pooja Samagri, Groceries & Staples, and Sweets & Dry Fruits",
+      "Customer workflows including live search, discount badges, wishlist, cart, and authenticated checkout",
+      "Admin dashboard for managing products, categories, coupons, orders, and users with JWT auth, Active Storage + Cloudinary, and Docker Compose",
+    ],
+    techStack: [
+      "Ruby on Rails",
+      "ReactJS",
+      "Vite",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "JWT",
+      "Docker",
+    ],
+    screenshots: [
+      { label: "Storefront Home", src: kumrawatStoreHome },
+      { label: "Product Catalog", src: kumrawatStoreProducts },
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/Pujan-samgri-project",
+  },
+  {
+    id: "store-matrix",
+    title: "Store Matrix",
+    category: "Full Stack",
+    featured: true,
+    badgeText: "Full Stack App",
+    urlPreview: "github.com/MKumravat7722/store-matrix",
+    icon: <FaStore size={20} />,
     iconBg: "rgba(6, 182, 212, 0.12)",
     iconColor: "#0891b2",
     accent: "#06b6d4",
     description:
-      "A comprehensive payment solution enabling businesses to send, receive, and reconcile financial transactions securely with real-time event notifications.",
+      "Store management web application developed to streamline retail store operations and data workflows. Repository link will be connected once made public.",
     highlights: [
-      "Two-factor authentication (2FA) & Twilio SMS verification",
-      "Real-time payment transaction alerts with Pusher",
-      "Automated transaction state workflows using AASM",
+      "Modular full-stack web architecture built for store operations",
+      "Clean API-driven frontend and backend separation",
     ],
     techStack: [
-      "Ruby on Rails",
+      "Node.js",
       "ReactJS",
-      "PostgreSQL",
-      "Twilio",
-      "Pusher",
-      "Active Storage",
-      "AASM",
+      "REST APIs",
+      "JavaScript",
     ],
-    liveUrl: null, // Dummy URL removed
-    githubUrl: "https://github.com/MKumravat7722/payment-platform",
+    liveUrl: null,
+    githubUrl: null,
+    statusLabel: "Private Repo (Link Pending)",
   },
   {
-    id: "ci-cd-pipeline",
-    title: "Continuous Integration & Deployment Automation",
-    category: "DevOps",
+    id: "pharma-website",
+    title: "Pharmaceutical Management Platform",
+    category: "Full Stack",
     featured: false,
-    badgeText: "DevOps & Cloud",
-    urlPreview: "actions.ci-cd/workflow",
-    icon: <FaServer size={20} />,
+    badgeText: "HealthTech",
+    urlPreview: "github.com/MKumravat7722/pharma_website",
+    icon: <FaPills size={20} />,
     iconBg: "rgba(16, 185, 129, 0.12)",
     iconColor: "#059669",
     accent: "#10b981",
     description:
-      "Designed and automated CI/CD deployment pipelines using GitHub Actions and Docker, ensuring rapid test validation and reliable zero-downtime releases.",
+      "Pharmaceutical management web application featuring product listings, category management, inventory tracking, authentication, and a decoupled React + Redux frontend.",
     highlights: [
-      "Automated test suites with RSpec and Capybara",
-      "Multi-stage Docker containerization for minimal build footprint",
-      "Automated cloud deployments targeting AWS EC2 & Heroku",
+      "Product catalog, category filtering, and inventory tracking APIs in Rails 8",
+      "React 19 + Redux Toolkit + Tailwind CSS storefront interface (pharma_website_FE)",
+      "PostgreSQL persistence with Docker & Kamal deployment setup",
     ],
     techStack: [
-      "RSpec",
-      "Capybara",
+      "Ruby on Rails",
+      "ReactJS",
+      "Redux Toolkit",
+      "PostgreSQL",
+      "Tailwind CSS",
       "Docker",
-      "GitHub Actions",
-      "Heroku",
-      "AWS EC2",
     ],
-    liveUrl: null, // Dummy URL removed
-    githubUrl: "https://github.com/MKumravat7722/ci-cd-pipeline",
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/pharma_website",
   },
   {
-    id: "pet-platform",
-    title: "Pet Care Management Platform",
+    id: "school-management",
+    title: "School Management System",
     category: "Full Stack",
     featured: false,
-    badgeText: "Marketplace SaaS",
-    urlPreview: "petcare-market.api",
-    icon: <FaPaw size={20} />,
+    badgeText: "EdTech SaaS",
+    urlPreview: "github.com/MKumravat7722/school-managment",
+    icon: <FaSchool size={20} />,
     iconBg: "rgba(139, 92, 246, 0.12)",
     iconColor: "#7c3aed",
     accent: "#8b5cf6",
     description:
-      "Built backend RESTful services for a two-sided pet care booking marketplace with automated Stripe payments and comprehensive operational metrics.",
+      "Full-stack school management workspace combining a Ruby on Rails 8 API with JWT authentication and Pundit role-based authorization alongside a React + Vite frontend.",
     highlights: [
-      "Two-sided scheduling & service booking REST APIs",
-      "Stripe payment gateway integration for automated billing",
-      "Administrative analytics reporting dashboard with Chart.js",
+      "Role-based access control using Pundit and secure JWT authentication",
+      "React + Vite frontend with protected routes and role-aware views",
+      "Single-command Docker Compose orchestration for backend and frontend",
     ],
     techStack: [
       "Ruby on Rails",
-      "PostgreSQL",
-      "Stripe",
-      "Devise",
       "ReactJS",
-      "Chart.js",
+      "JWT",
+      "Pundit",
+      "Vite",
+      "Docker",
     ],
-    liveUrl: null, // Dummy URL removed
-    githubUrl: "https://github.com/MKumravat7722/pet-services",
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/school-managment",
   },
   {
-    id: "learning-platform",
-    title: "Learning & Assessment Portal",
-    category: "Ruby on Rails",
+    id: "content-publisher",
+    title: "Content Publisher Platform",
+    category: "Full Stack",
     featured: false,
-    badgeText: "EdTech LMS",
-    urlPreview: "academy-portal.edu",
-    icon: <FaGraduationCap size={20} />,
+    badgeText: "TypeScript & Rails",
+    urlPreview: "github.com/MKumravat7722/Content-Publisher-FE",
+    icon: <FaNewspaper size={20} />,
     iconBg: "rgba(14, 165, 233, 0.12)",
     iconColor: "#0284c7",
     accent: "#0ea5e9",
     description:
-      "Developed a robust online education portal featuring course catalogs, student evaluations, digital certifications, and a privileged administrative back office.",
+      "Decoupled content publishing application powered by a TypeScript + React 19 frontend (Content-Publisher-FE) and a Ruby on Rails 8 JSON API backend (Contect-Publisher-Api).",
     highlights: [
-      "Course management with student progress & grading system",
-      "Automated completion certification engine",
-      "ActiveAdmin administrative dashboard with granular access control",
+      "Type-safe React + TypeScript client integrated with Axios and Tailwind CSS",
+      "Rails 8 API backend using JWT authentication and ActiveModelSerializers",
+      "PostgreSQL database with containerized deployment configuration",
     ],
     techStack: [
+      "TypeScript",
+      "ReactJS",
       "Ruby on Rails",
-      "ActiveAdmin",
       "PostgreSQL",
-      "JavaScript",
-      "HTML/CSS",
+      "Tailwind CSS",
+      "JWT",
     ],
-    liveUrl: null, // Dummy URL removed
-    githubUrl: "https://github.com/MKumravat7722/learning-platform",
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/Content-Publisher-FE",
   },
   {
-    id: "portfolio-app",
-    title: "Portfolio & Profile Management App",
-    category: "Frontend",
+    id: "bookstore-app",
+    title: "Online Book Store Platform",
+    category: "Full Stack",
     featured: false,
-    badgeText: "Modern Web App",
-    urlPreview: "mohit-developer.io",
-    icon: <FaRocket size={20} />,
-    iconBg: "rgba(244, 63, 94, 0.12)",
-    iconColor: "#e11d48",
-    accent: "#f43f5e",
+    badgeText: "E-Commerce",
+    urlPreview: "github.com/MKumravat7722/bookstore_api",
+    icon: <FaBook size={20} />,
+    iconBg: "rgba(236, 72, 153, 0.12)",
+    iconColor: "#db2777",
+    accent: "#ec4899",
     description:
-      "A fast, modern personal portfolio engineered with a Rails RESTful API backend and React frontend, styled with a dual-theme design system.",
+      "Full-stack online bookstore application pairing a Ruby on Rails 7 REST API (bookstore_api) with a React 19 + Redux Toolkit frontend (book_store_front_end).",
     highlights: [
-      "High-performance SPA built with React 19 and Vite",
-      "Seamless Light / Dark theme system with CSS variables",
-      "Integrated resume download, contact system, and project explorer",
+      "RESTful API endpoints serialized with ActiveModelSerializers and PostgreSQL",
+      "JWT + bcrypt authentication with CORS configuration",
+      "State management with Redux Toolkit and React Router",
     ],
     techStack: [
       "Ruby on Rails",
       "ReactJS",
+      "Redux Toolkit",
+      "PostgreSQL",
+      "JWT",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/bookstore_api",
+  },
+  {
+    id: "garlic-website",
+    title: "Baba Somnath Traders — Garlic Export Showcase",
+    category: "Frontend",
+    featured: false,
+    badgeText: "Client Showcase",
+    urlPreview: "github.com/MKumravat7722/garlic-website",
+    icon: <FaLeaf size={20} />,
+    iconBg: "rgba(16, 185, 129, 0.12)",
+    iconColor: "#059669",
+    accent: "#10b981",
+    description:
+      "Responsive React 19 and Tailwind CSS export showcase built for Baba Somnath Traders (Indore, India) featuring product grades, quality highlights, and quote inquiry UI.",
+    highlights: [
+      "Responsive multi-section layout with React 19, Vite, and Tailwind CSS v4",
+      "Interactive product showcase, export services, and quote request sections",
+      "Clean component architecture with Lucide icons and fast static build",
+    ],
+    techStack: [
+      "ReactJS",
+      "Tailwind CSS",
+      "Vite",
+      "JavaScript (ES6+)",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/garlic-website",
+  },
+  {
+    id: "bookmyshow-app",
+    title: "BookMyShow Ticket Booking App",
+    category: "Ruby on Rails",
+    featured: false,
+    badgeText: "Rails Backend",
+    urlPreview: "github.com/MKumravat7722/BookMyShow",
+    icon: <FaTicketAlt size={20} />,
+    iconBg: "rgba(244, 63, 94, 0.12)",
+    iconColor: "#e11d48",
+    accent: "#f43f5e",
+    description:
+      "Movie and event ticket booking web application built with Ruby on Rails, modeling venues, showtimes, seating, and user reservations.",
+    highlights: [
+      "Relational modeling for shows, theaters, bookings, and users",
+      "RESTful controllers and server-rendered / API workflows in Rails",
+    ],
+    techStack: [
+      "Ruby on Rails",
+      "Ruby",
+      "REST APIs",
+      "HTML/CSS",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/BookMyShow",
+  },
+  {
+    id: "kubernetes-rails",
+    title: "Containerized Rails & CI/CD Pipeline",
+    category: "DevOps",
+    featured: false,
+    badgeText: "DevOps & Cloud",
+    urlPreview: "github.com/MKumravat7722/kubernetes-rails-example",
+    icon: <FaServer size={20} />,
+    iconBg: "rgba(59, 130, 246, 0.12)",
+    iconColor: "#2563eb",
+    accent: "#3b82f6",
+    description:
+      "Production-ready containerized Ruby on Rails template configured with Docker, Kamal deployment descriptors, and GitHub Actions automation.",
+    highlights: [
+      "Dockerized Rails 8 application setup with multi-stage build patterns",
+      "Automated CI workflows with GitHub Actions and RuboCop checks",
+      "Kamal deployment configuration for zero-downtime releases",
+    ],
+    techStack: [
+      "Docker",
+      "GitHub Actions",
+      "Ruby on Rails",
+      "Kamal",
+      "CI/CD",
+    ],
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/kubernetes-rails-example",
+  },
+  {
+    id: "portfolio-app",
+    title: "Portfolio & Profile Management App",
+    category: "Full Stack",
+    featured: false,
+    badgeText: "Modern Web App",
+    urlPreview: "github.com/MKumravat7722/Portfolio_FE",
+    icon: <FaRocket size={20} />,
+    iconBg: "rgba(139, 92, 246, 0.12)",
+    iconColor: "#7c3aed",
+    accent: "#8b5cf6",
+    description:
+      "Personal developer portfolio engineered with a decoupled Ruby on Rails API backend (PortFolio_BE) and a React 19 + Vite frontend (Portfolio_FE) supporting Light & Dark themes.",
+    highlights: [
+      "High-performance SPA built with React 19, Vite, Bootstrap, and Tailwind CSS",
+      "Seamless Light / Dark theme system with CSS custom properties",
+      "Connected to Rails API endpoints with fallback data, resume download, and contact form",
+    ],
+    techStack: [
+      "ReactJS",
+      "Ruby on Rails",
       "Active Storage",
       "Bootstrap",
       "Tailwind CSS",
     ],
-    liveUrl: null, // Dummy URL removed
-    githubUrl: "https://github.com/MKumravat7722/portfolio",
+    liveUrl: null,
+    githubUrl: "https://github.com/MKumravat7722/Portfolio_FE",
   },
 ];
 
 export default function Projects() {
   const [filter, setFilter] = useState("all");
   const [projects, setProjects] = useState(defaultProjects);
+  const [activeScreenshot, setActiveScreenshot] = useState({});
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   useEffect(() => {
     getProjects()
@@ -249,16 +440,23 @@ export default function Projects() {
             };
           });
 
-          // Ensure Crunch Fitness is always maintained if the API does not include it
-          const hasCrunch = apiProjects.some((p) =>
-            p.title?.toLowerCase().includes("crunch")
+          // Merge curated portfolio projects with any unique, valid API projects
+          const curatedTitles = new Set(
+            defaultProjects.map((d) => d.title.toLowerCase())
+          );
+          const uniqueApiProjects = apiProjects.filter(
+            (p) =>
+              p.title &&
+              !curatedTitles.has(p.title.toLowerCase()) &&
+              (!p.githubUrl ||
+                (!p.githubUrl.endsWith("/payment-platform") &&
+                  !p.githubUrl.endsWith("/ci-cd-pipeline") &&
+                  !p.githubUrl.endsWith("/pet-services") &&
+                  !p.githubUrl.endsWith("/learning-platform") &&
+                  !p.githubUrl.endsWith("/portfolio")))
           );
 
-          if (!hasCrunch) {
-            setProjects([defaultProjects[0], ...apiProjects]);
-          } else {
-            setProjects(apiProjects);
-          }
+          setProjects([...defaultProjects, ...uniqueApiProjects]);
         }
       })
       .catch((err) => {
@@ -269,14 +467,22 @@ export default function Projects() {
   const categories = [
     { id: "all", label: "All Projects" },
     { id: "featured", label: "Featured" },
+    { id: "nodejs", label: "Node.js & React" },
     { id: "fullstack", label: "Full Stack" },
     { id: "rails", label: "Ruby on Rails" },
+    { id: "frontend", label: "Frontend" },
     { id: "devops", label: "DevOps & Cloud" },
   ];
 
   const filteredProjects = projects.filter((project) => {
     if (filter === "all") return true;
     if (filter === "featured") return project.featured;
+    if (filter === "nodejs") {
+      return (
+        project.category === "Node.js & React" ||
+        project.techStack?.some((t) => t.toLowerCase().includes("node"))
+      );
+    }
     if (filter === "fullstack")
       return (
         project.category === "Full Stack" ||
@@ -287,6 +493,9 @@ export default function Projects() {
         project.category === "Ruby on Rails" ||
         project.techStack?.some((t) => t.toLowerCase().includes("rails"))
       );
+    }
+    if (filter === "frontend") {
+      return project.category === "Frontend";
     }
     if (filter === "devops") {
       return (
@@ -319,7 +528,7 @@ export default function Projects() {
             Featured <span className="text-gradient">Projects</span>
           </h2>
           <p className="section-subtitle mb-4">
-            Production web platforms, secure payment architectures, and automated cloud pipelines built with Ruby on Rails & React.
+            Production web platforms, e-commerce storefronts, and full-stack applications built with Ruby on Rails, Node.js & React.
           </p>
 
           {/* Filter Pills */}
@@ -513,6 +722,93 @@ export default function Projects() {
                   {/* Card Content Body */}
                   <div className="p-4 d-flex flex-column justify-content-between flex-grow-1">
                     <div>
+                      {/* Optional Project Screenshot Preview */}
+                      {project.screenshots && project.screenshots.length > 0 && (() => {
+                        const cardKey = project.id || index;
+                        const currentIdx = activeScreenshot[cardKey] || 0;
+                        const currentShot = project.screenshots[currentIdx] || project.screenshots[0];
+
+                        return (
+                          <div
+                            className="mb-3 rounded-3 overflow-hidden"
+                            style={{
+                              border: "1px solid var(--border-subtle)",
+                              background: "var(--badge-bg)",
+                            }}
+                          >
+                            <div className="position-relative">
+                              <img
+                                src={currentShot.src}
+                                alt={`${project.title} - ${currentShot.label}`}
+                                onClick={() =>
+                                  setLightboxImage({
+                                    src: currentShot.src,
+                                    title: `${project.title} — ${currentShot.label}`,
+                                  })
+                                }
+                                style={{
+                                  width: "100%",
+                                  height: "175px",
+                                  objectFit: "cover",
+                                  objectPosition: "top center",
+                                  display: "block",
+                                  cursor: "pointer",
+                                }}
+                              />
+                              <span
+                                className="badge rounded-pill position-absolute d-inline-flex align-items-center gap-1"
+                                style={{
+                                  bottom: "8px",
+                                  right: "8px",
+                                  background: "rgba(15, 23, 42, 0.78)",
+                                  color: "#ffffff",
+                                  fontSize: "0.68rem",
+                                  padding: "4px 8px",
+                                  pointerEvents: "none",
+                                }}
+                              >
+                                <FaImages size={10} /> Click to expand
+                              </span>
+                            </div>
+
+                            {project.screenshots.length > 1 && (
+                              <div
+                                className="d-flex align-items-center gap-1 p-2"
+                                style={{ borderTop: "1px solid var(--border-subtle)" }}
+                              >
+                                {project.screenshots.map((shot, sIdx) => {
+                                  const isActive = sIdx === currentIdx;
+                                  return (
+                                    <button
+                                      key={shot.label}
+                                      type="button"
+                                      onClick={() =>
+                                        setActiveScreenshot((prev) => ({
+                                          ...prev,
+                                          [cardKey]: sIdx,
+                                        }))
+                                      }
+                                      className="btn btn-sm flex-fill rounded-pill fw-semibold"
+                                      style={{
+                                        fontSize: "0.72rem",
+                                        padding: "3px 8px",
+                                        background: isActive ? project.accent : "transparent",
+                                        color: isActive ? "#ffffff" : "var(--text-secondary)",
+                                        border: isActive
+                                          ? `1px solid ${project.accent}`
+                                          : "1px solid var(--border-subtle)",
+                                      }}
+                                    >
+                                      {shot.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
+
                       {/* Description */}
                       <p
                         className="mb-3"
@@ -663,7 +959,7 @@ export default function Projects() {
                               className="small text-muted font-mono"
                               style={{ fontSize: "0.78rem" }}
                             >
-                              Internal Project
+                              {project.statusLabel || "Internal Project"}
                             </span>
                           )}
 
@@ -687,6 +983,74 @@ export default function Projects() {
           })}
         </div>
       </div>
+
+      {/* Screenshot Lightbox Modal */}
+      {lightboxImage && (
+        <div
+          onClick={() => setLightboxImage(null)}
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 1050,
+            background: "rgba(15, 23, 42, 0.85)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "24px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="rounded-4 overflow-hidden shadow-lg"
+            style={{
+              maxWidth: "1050px",
+              width: "100%",
+              background: "var(--bg-surface-elevated)",
+              border: "1px solid var(--border-subtle)",
+            }}
+          >
+            <div
+              className="d-flex align-items-center justify-content-between px-4 py-3"
+              style={{ borderBottom: "1px solid var(--border-subtle)" }}
+            >
+              <span className="fw-semibold" style={{ color: "var(--text-primary)" }}>
+                {lightboxImage.title}
+              </span>
+              <button
+                type="button"
+                aria-label="Close preview"
+                onClick={() => setLightboxImage(null)}
+                className="btn btn-sm rounded-circle d-inline-flex align-items-center justify-content-center"
+                style={{
+                  width: 32,
+                  height: 32,
+                  background: "var(--badge-bg)",
+                  color: "var(--text-primary)",
+                  border: "1px solid var(--border-subtle)",
+                }}
+              >
+                <FaTimes size={13} />
+              </button>
+            </div>
+            <div className="p-3">
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
+                style={{
+                  width: "100%",
+                  maxHeight: "78vh",
+                  objectFit: "contain",
+                  borderRadius: "8px",
+                  display: "block",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

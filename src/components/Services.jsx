@@ -15,9 +15,9 @@ export default function Services() {
     {
       title: "Full Stack Web Application Development",
       description:
-        "Building end-to-end web applications from database architecture to responsive frontend UIs using Ruby on Rails and ReactJS. Prioritizing modular code, secure authentication, and high performance.",
+        "Building end-to-end web applications from database architecture to responsive frontend UIs using Ruby on Rails, Node.js, and ReactJS. Prioritizing modular code, secure authentication, and high performance.",
       icon: <FaLaptopCode size={26} style={{ color: "var(--accent-cyan)" }} />,
-      features: ["Rails 7 MVC & APIs", "React SPAs & Components", "Secure Auth & 2FA"],
+      features: ["Rails & Node.js APIs", "React SPAs & Components", "Secure Auth & 2FA"],
     },
     {
       title: "Custom API Development & Integration",
@@ -41,11 +41,11 @@ export default function Services() {
       features: ["PostgreSQL Schema Design", "Query Optimization & Indexing", "Active Record Associations"],
     },
     {
-      title: "Frontend UI Development & Design Systems",
+      title: "Frontend UI & Accessibility Engineering",
       description:
-        "Developing responsive, accessible, and user-centric interfaces using ReactJS, Tailwind CSS, and Bootstrap. Turning wireframes and concepts into seamless, mobile-friendly experiences.",
+        "Developing responsive, ADA/WCAG-accessible, and user-centric interfaces using ReactJS, Tailwind CSS, and Bootstrap. Turning wireframes and compliance tickets into seamless, inclusive experiences.",
       icon: <FaMobileAlt size={26} style={{ color: "#fb7185" }} />,
-      features: ["Tailwind & Bootstrap UI", "Mobile-First Design", "Smooth Micro-Interactions"],
+      features: ["ADA / WCAG Accessibility", "Tailwind & Bootstrap UI", "Mobile-First Design"],
     },
     {
       title: "Testing & Automated Quality Assurance",

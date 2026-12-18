@@ -22,7 +22,7 @@ export default function About() {
     email: "mohitkumravat22@gmail.com",
     dob: "2002-05-10",
     location: "Indore, India",
-    bio: "Full Stack Developer with 3+ years of hands-on experience in Ruby on Rails, ReactJS, and PostgreSQL. Passionate about solving real-world problems with clean code, scalable architecture, and automated DevOps workflows.",
+    bio: "Full Stack Developer with 3+ years of hands-on experience in Ruby on Rails, Node.js, ReactJS, and PostgreSQL. Currently working on Harris Computer (VOMS) with Node.js and React, focusing on ADA accessibility and scalable full-stack architecture.",
     experience: "3+ Years",
     availability: "Open for full-time & freelance opportunities",
     profile_image_url: profileImage,
@@ -49,12 +49,12 @@ export default function About() {
     {
       icon: <FaServer style={{ color: "var(--accent-cyan)" }} size={24} />,
       title: "Scalable Backend Architecture",
-      desc: "Architecting clean Ruby on Rails APIs, complex relational schemas in PostgreSQL, background jobs, and caching.",
+      desc: "Architecting clean Ruby on Rails and Node.js APIs, complex relational schemas in PostgreSQL, background jobs, and caching.",
     },
     {
       icon: <FaReact style={{ color: "var(--accent-purple)" }} size={24} />,
-      title: "Interactive React UI & HAML",
-      desc: "Creating reusable component hierarchies, reactive client state, and seamless user conversion flows.",
+      title: "Interactive & Accessible React UI",
+      desc: "Creating reusable React components, ADA/WCAG-compliant interfaces, reactive client state, and seamless user conversion flows.",
     },
     {
       icon: <FaShieldAlt style={{ color: "#34d399" }} size={24} />,
@@ -272,7 +272,7 @@ export default function About() {
                   </div>
                 </div>
                 <div className="col-sm-4 border-start border-end" style={{ borderColor: "var(--border-subtle)" }}>
-                  <div className="fw-bold fs-2 text-gradient">6+</div>
+                  <div className="fw-bold fs-2 text-gradient">10+</div>
                   <div style={{ color: "var(--text-secondary)", fontSize: "0.85rem", fontWeight: 600 }}>
                     Shipped Projects
                   </div>

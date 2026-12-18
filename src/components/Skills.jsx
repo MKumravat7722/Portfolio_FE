@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import {
   SiRubyonrails,
+  SiNodedotjs,
+  SiExpress,
   SiReact,
   SiPostgresql,
   SiMysql,
@@ -10,10 +12,11 @@ import {
   SiTailwindcss,
   SiBootstrap,
   SiJavascript,
+  SiTypescript,
   SiHtml5,
   SiCss3,
 } from "react-icons/si";
-import { FaServer, FaCode, FaCloud, FaVial, FaCheckCircle } from "react-icons/fa";
+import { FaServer, FaCode, FaCloud, FaVial, FaCheckCircle, FaUniversalAccess } from "react-icons/fa";
 import { getSkills } from "../api/api";
 
 export default function Skills() {
@@ -25,6 +28,8 @@ export default function Skills() {
       icon: <FaServer style={{ color: "var(--accent-cyan)" }} size={20} />,
       skills: [
         { name: "Ruby on Rails", level: 90, icon: <SiRubyonrails style={{ color: "#ef4444" }} size={22} /> },
+        { name: "Node.js", level: 85, icon: <SiNodedotjs style={{ color: "#339933" }} size={20} /> },
+        { name: "Express.js", level: 82, icon: <SiExpress style={{ color: "var(--text-primary)" }} size={20} /> },
         { name: "PostgreSQL", level: 85, icon: <SiPostgresql style={{ color: "#336791" }} size={20} /> },
         { name: "MySQL", level: 80, icon: <SiMysql style={{ color: "#00758f" }} size={20} /> },
         { name: "RESTful APIs", level: 92, icon: <FaCode style={{ color: "var(--accent-cyan)" }} size={20} /> },
@@ -37,6 +42,7 @@ export default function Skills() {
       skills: [
         { name: "ReactJS", level: 88, icon: <SiReact style={{ color: "#06b6d4" }} size={20} /> },
         { name: "JavaScript (ES6+)", level: 85, icon: <SiJavascript style={{ color: "#f7df1e" }} size={20} /> },
+        { name: "TypeScript", level: 78, icon: <SiTypescript style={{ color: "#3178c6" }} size={20} /> },
         { name: "Tailwind CSS", level: 84, icon: <SiTailwindcss style={{ color: "#38bdf8" }} size={20} /> },
         { name: "Bootstrap 5", level: 85, icon: <SiBootstrap style={{ color: "#7952b3" }} size={20} /> },
         { name: "HTML5 & CSS3", level: 90, icon: <SiHtml5 style={{ color: "#e34f26" }} size={20} /> },
@@ -56,6 +62,7 @@ export default function Skills() {
       category: "Testing & Practices",
       icon: <FaVial style={{ color: "var(--accent-rose)" }} size={20} />,
       skills: [
+        { name: "ADA / WCAG Accessibility", level: 86, icon: <FaUniversalAccess style={{ color: "#38bdf8" }} size={20} /> },
         { name: "RSpec Testing", level: 75, icon: <FaVial style={{ color: "#ef4444" }} size={20} /> },
         { name: "Capybara Integration", level: 72, icon: <FaCheckCircle style={{ color: "#10b981" }} size={20} /> },
         { name: "Agile & Scrum", level: 85, icon: <FaCheckCircle style={{ color: "#38bdf8" }} size={20} /> },
